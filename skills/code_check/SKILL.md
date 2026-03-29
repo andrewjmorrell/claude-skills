@@ -1,6 +1,6 @@
 ---
 name: code_check
-description: Run a comprehensive code review on the current branch's changes compared to the base branch. Uses multiple specialized agents (code-reviewer, code-simplifier, test-analyzer, comment-analyzer, silent-failure-hunter, type-design-analyzer) plus platform-specific agents (android-reviewer, ios-reviewer, react-native-reviewer, flutter-reviewer, web-reviewer) to analyze committed and optionally uncommitted changes. Use when the user asks to "check my code", "review my changes", "code check", "review this branch", or wants feedback before opening a PR.
+description: Run a comprehensive code review on the current branch's changes compared to the base branch. Uses multiple specialized agents (code-reviewer, code-simplifier, test-analyzer, comment-analyzer, silent-failure-hunter, type-design-analyzer, documentation-reviewer) plus platform-specific agents (android-reviewer, ios-reviewer, react-native-reviewer, flutter-reviewer, web-reviewer) to analyze committed and optionally uncommitted changes. Use when the user asks to "check my code", "review my changes", "code check", "review this branch", or wants feedback before opening a PR.
 version: 1.0.0
 ---
 
@@ -20,13 +20,14 @@ This skill activates when the user's request involves:
 
 1. Detects the base branch and computes the diff of all commits on the current branch
 2. If uncommitted changes exist, asks the user whether to include them
-3. Launches up to eleven specialized review agents in parallel:
+3. Launches up to twelve specialized review agents in parallel:
    - **code-reviewer** — bugs, CLAUDE.md compliance, code quality
    - **code-simplifier** — clarity, consistency, maintainability
    - **test-analyzer** — test coverage quality and gaps
    - **comment-analyzer** — comment accuracy and long-term value
    - **silent-failure-hunter** — silent failures and error handling
    - **type-design-analyzer** — type invariants and encapsulation
+   - **documentation-reviewer** — missing, stale, or inaccurate documentation
    - **android-reviewer** — Kotlin idioms, Jetpack Compose best practices (auto-detected when `.kt`/`.kts` files change)
    - **ios-reviewer** — Swift idioms, SwiftUI best practices (auto-detected when `.swift` files change)
    - **react-native-reviewer** — JS/TS idioms, React Native best practices (auto-detected when `.js`/`.ts`/`.tsx` files change in an RN project)
@@ -49,4 +50,5 @@ Invoke the `/code_check` command. Optional arguments narrow the review scope:
 /code_check react-native            # Only react-native-reviewer (JS/TS + RN)
 /code_check flutter                 # Only flutter-reviewer (Dart + Flutter)
 /code_check web                     # Only web-reviewer (JS/TS + web platform)
+/code_check docs                    # Only documentation-reviewer
 ```

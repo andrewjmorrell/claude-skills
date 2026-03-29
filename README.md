@@ -28,7 +28,7 @@ The other motivation is consistency. Code reviews catch different things dependi
 |-------|-------------|
 | `code_check` | Multi-agent code review on branch changes |
 
-`code_check` runs up to eleven specialized agents in parallel, each focused on a different dimension of code quality:
+`code_check` runs up to twelve specialized agents in parallel, each focused on a different dimension of code quality:
 
 **General agents** (run on every project):
 - **code-reviewer** — bugs, security vulnerabilities, CLAUDE.md compliance
@@ -37,6 +37,7 @@ The other motivation is consistency. Code reviews catch different things dependi
 - **comment-analyzer** — comment accuracy and long-term value
 - **silent-failure-hunter** — swallowed errors, empty catches, hidden failures
 - **type-design-analyzer** — type invariants, encapsulation, enforcement
+- **documentation-reviewer** — missing, stale, or inaccurate documentation (README, API docs, changelogs, migration guides)
 
 **Platform agents** (auto-detected from file types):
 - **android-reviewer** — Kotlin idioms, Jetpack Compose best practices

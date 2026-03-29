@@ -13,6 +13,7 @@ Available aspects:
 - `comments` — comment-analyzer agent (accuracy, long-term value)
 - `errors` — silent-failure-hunter agent (silent failures, error handling)
 - `types` — type-design-analyzer agent (invariants, encapsulation)
+- `docs` — documentation-reviewer agent (missing, stale, or inaccurate documentation)
 - `android` — android-reviewer agent (Kotlin idioms, Jetpack Compose best practices)
 - `ios` — ios-reviewer agent (Swift idioms, SwiftUI best practices)
 - `react-native` — react-native-reviewer agent (JS/TS idioms, React Native best practices)
@@ -107,6 +108,7 @@ Based on the changed files and the user's requested aspects, determine which age
 | comments   | comment-analyzer       | Any code files changed                             |
 | errors     | silent-failure-hunter  | Files contain error handling (try/catch, .catch, error callbacks, fallback logic) |
 | types      | type-design-analyzer   | Files contain type/interface/class definitions      |
+| docs       | documentation-reviewer | Any documentation files changed, or code changes that add public APIs, features, config, or dependencies |
 | android    | android-reviewer       | Any `.kt` or `.kts` files changed                  |
 | ios        | ios-reviewer           | Any `.swift` files changed                         |
 | react-native | react-native-reviewer | Any `.js`, `.jsx`, `.ts`, `.tsx` files changed in a React Native project (detect via `react-native` in `package.json` dependencies) |
@@ -148,6 +150,7 @@ Use the agents defined in `agents/`:
 - `comment-analyzer`
 - `silent-failure-hunter`
 - `type-design-analyzer`
+- `documentation-reviewer`
 
 **Platform agents** (launched automatically when platform files are detected, or explicitly via aspect):
 - `android-reviewer`
